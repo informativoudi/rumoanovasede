@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "atualizado": "2026-12-02T18:00:00.000Z",
+ "abertura": {
+  "selo": "Página oficial",
+  "titulo": "RUMO À #NOVASEDE",
+  "subtitulo": "Tudo sobre a Nova Sede em um só lugar.",
+  "texto": "Acompanhe as novidades, conheça os detalhes do projeto e tire suas dúvidas.",
+  "botao1": "Ver últimas atualizações",
+  "botao2": "Tirar uma dúvida"
+ },
+ "secoes": {
+  "atualizacoes": {
+   "titulo": "Últimas atualizações",
+   "subtitulo": "Da mais recente para a mais antiga."
+  },
+  "ficha": {
+   "titulo": "Ficha técnica do projeto",
+   "subtitulo": ""
+  }
+ },
+ "atualizacoes": [
+  {
+   "id": "at-inicio",
+   "criado": "2026-12-02T18:00:00.000Z",
+   "data": "2026-12-02",
+   "titulo": "A página oficial da Nova Sede está no ar",
+   "resumo": "A partir de agora, todas as informações sobre o projeto ficam reunidas aqui: os comunicados enviados por e-mail, a ficha técnica e as respostas para as principais dúvidas.",
+   "modo": "texto",
+   "link": "",
+   "texto": "<p>Para manter cooperados e colaboradores bem informados sobre o andamento do projeto da Nova Sede, reunimos tudo em um só endereço.</p><p>Nesta página você encontra:</p><ul><li><strong>Últimas atualizações:</strong> cada comunicado enviado por e-mail também aparece aqui, do mais recente para o mais antigo.</li><li><strong>Ficha técnica:</strong> endereço, metragem e imagens que acompanham a evolução do projeto.</li><li><strong>Principais dúvidas:</strong> respostas às perguntas mais frequentes e um formulário para enviar a sua.</li><li><strong>Pesquisa de Expectativas:</strong> um espaço para você contar o que espera da mudança.</li></ul><p>Acompanhe por aqui cada etapa do projeto.</p>",
+   "oculta": false
+  }
+ ],
+ "ficha": {
+  "endereco": "Avenida do Balsamo, nº 101, Bairro Tubalina e Quartel",
+  "cidade": "Uberlândia - MG",
+  "mapaBusca": "",
+  "mapaLink": "https://maps.app.goo.gl/wwg3duVSwyMkPhKg9",
+  "tipo": "Construção Comercial - Sede Administrativa",
+  "areaConstruida": "2.198,28 m²",
+  "areaTerreno": "5.947,45 m²",
+  "empresa": "",
+  "fase": "",
+  "extras": [],
+  "imagens": []
+ },
+ "duvidas": {
+  "titulo": "Principais dúvidas",
+  "subtitulo": "",
+  "itens": [
+   {
+    "id": "q1",
+    "pergunta": "Onde fica a Nova Sede?",
+    "resposta": "<p>Na Avenida do Balsamo, nº 101, Bairro Tubalina e Quartel, em Uberlândia. Na Ficha técnica, nesta página, você encontra o mapa com o trajeto até lá.</p>"
+   },
+   {
+    "id": "q2",
+    "pergunta": "Qual é o tamanho da Nova Sede?",
+    "resposta": "<p>A Nova Sede terá <strong>2.198,28 m² de área construída</strong>, em um terreno de <strong>5.947,45 m²</strong>.</p>"
+   },
+   {
+    "id": "q3",
+    "pergunta": "Onde acompanho as novidades do projeto?",
+    "resposta": "<p>Aqui mesmo. Cada comunicado enviado por e-mail sobre a Nova Sede também é publicado na seção <strong>Últimas atualizações</strong>, do mais recente para o mais antigo.</p>"
+   },
+   {
+    "id": "q4",
+    "pergunta": "Como envio uma dúvida que não está nesta lista?",
+    "resposta": "<p>Use o formulário logo abaixo. As dúvidas mais frequentes passam a fazer parte desta lista.</p>"
+   }
+  ],
+  "formTexto": "Não encontrou sua dúvida? Envie pelo formulário.",
+  "formBotao": "Enviar uma dúvida",
+  "formLink": "https://forms.cloud.microsoft/r/4ke9smYGkf"
+ },
+ "pesquisa": {
+  "selo": "Pesquisa de Expectativas",
+  "titulo": "Quais são as suas expectativas?",
+  "texto": "<p>Queremos compreender as expectativas, necessidades e percepções em relação à mudança para a nova sede administrativa.</p><p>As informações coletadas contribuem para apoiar o planejamento do projeto e orientar decisões relacionadas a deslocamento, infraestrutura, espaços de trabalho e comunicação sobre a mudança.</p>",
+  "botao": "Responder à pesquisa",
+  "link": "https://forms.cloud.microsoft/Pages/DesignPageV2.aspx?subpage=design&FormId=WNLciQZ4_EmfBkJF6Uc4hRWm-z8K1tBBmU5abV7nB2hUOUlTUUlFSlZUNDQ0WFlNOFpDVkwwM1JHSi4u&Token=806208dfedbe4b899db214eb973246ab",
+  "oculta": false
+ },
+ "report": {
+  "texto": "Fique por dentro de cada etapa da construção da nossa Nova Sede",
+  "botao": "Acessar o report oficial",
+  "link": "",
+  "nota": ""
+ },
+ "rodape": {
+  "texto": "Comunicação e Marketing · Unimed Uberlândia"
+ }
+}

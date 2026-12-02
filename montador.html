@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montador · RUMO À #NOVASEDE</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/pinheiro.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Unimed Sans';src:url('assets/fonts/UnimedSans-Book.otf') format('opentype');font-weight:400}
+@font-face{font-family:'Unimed Sans';src:url('assets/fonts/UnimedSans-SemiBold.otf') format('opentype');font-weight:600}
+@font-face{font-family:'Unimed Sans';src:url('assets/fonts/UnimedSans-Bold.otf') format('opentype');font-weight:700}
+@font-face{font-family:'Unimed Sans';src:url('assets/fonts/UnimedSans-ExtraBold.otf') format('opentype');font-weight:800}
+@font-face{font-family:'Unimed Slab';src:url('assets/fonts/UnimedSlab-Bold.otf') format('opentype');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--verde:#00995d;--verde-600:#008252;--verde-700:#006b45;--verde-50:#e6f6ef;--verde-100:#c4ebd9;--petroleo:#00433f;--citrico:#d3d92b;--citrico-100:#f6f7d5;--laranja:#f47920;--laranja-escuro:#b55816;--fundo:#f5f5f5;--borda:#e4e4e2;--rotulo:#6f6f6e;--texto:#1d1d1b;--suave:#6f6f6e}
+html,body{height:100%}
+body{font-family:'Unimed Sans',system-ui,sans-serif;background:var(--fundo);color:var(--texto);-webkit-font-smoothing:antialiased;font-size:14px;overflow:hidden}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--verde-700)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#d4d4d2;border-radius:5px;border:2px solid transparent;background-clip:content-box}
+:focus-visible{outline:3px solid rgba(0,153,93,.4);outline-offset:1px}
+
+.app{display:flex;flex-direction:column;height:100vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 18px;height:64px;background:var(--petroleo);color:#fff;flex-shrink:0}
+.marca{display:flex;align-items:center;gap:12px;min-width:0}
+.marca-ic{width:36px;height:36px;border-radius:10px 10px 0 10px;background:var(--verde);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.marca-ic svg{width:22px;height:auto}
+.marca b{display:block;font-family:'Unimed Slab',Georgia,serif;font-size:15.5px;font-weight:700}
+.marca b em{font-style:normal;color:var(--citrico)}
+.marca span{display:block;font-size:11px;color:rgba(255,255,255,.66)}
+.acoes{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.tb{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap;text-decoration:none;transition:background .15s,transform .15s}
+.tb:hover{background:rgba(255,255,255,.2)}
+.tb.publicar{background:var(--citrico);color:var(--petroleo);padding:0 18px}
+.tb.publicar:hover{background:#e1e66f;transform:translateY(-1px)}
+.tb.publicar .pend{width:8px;height:8px;border-radius:50%;background:var(--laranja);display:none;box-shadow:0 0 0 2px var(--citrico)}
+.tb.publicar.tem .pend{display:inline-block}
+.tb[aria-pressed=false]{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.tb .dot{width:8px;height:8px;border-radius:50%;background:#9c9b9b}
+.tb .dot.ok{background:var(--citrico)}
+.menu-wrap{position:relative}
+.dropdown{position:absolute;right:0;top:44px;z-index:50;min-width:250px;background:#fff;color:var(--texto);border-radius:12px;box-shadow:0 18px 48px rgba(0,30,25,.25);padding:6px;display:none}
+.dropdown.aberto{display:block}
+.dropdown button,.dropdown a{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--texto);text-decoration:none}
+.dropdown button:hover,.dropdown a:hover{background:#f4f4f2}
+.dropdown hr{border:0;border-top:1px solid #eee;margin:4px 6px}
+
+.shell{flex:1;display:flex;min-height:0}
+.nav{width:232px;flex-shrink:0;background:#fff;border-right:1px solid var(--borda);display:flex;flex-direction:column;min-height:0;padding:14px 10px;overflow:auto}
+.cap{font-size:10.5px;font-weight:800;color:var(--verde);letter-spacing:.12em;text-transform:uppercase;padding:4px 10px 10px}
+.sec{display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:none;border-radius:11px;padding:9px 10px;text-align:left;margin-bottom:3px}
+.sec:hover{background:#f5f5f3}
+.sec[aria-current=true]{background:var(--verde-50);border-color:var(--verde-100)}
+.sec-ic{width:34px;height:34px;border-radius:9px;background:#f2f2f0;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--petroleo)}
+.sec[aria-current=true] .sec-ic{background:var(--verde);color:#fff;border-radius:9px 9px 0 9px}
+.sec b{display:block;font-size:13px;font-weight:700}
+.sec small{display:block;font-size:11.5px;color:var(--suave);margin-top:1px}
+.nav-rodape{margin-top:auto;padding:12px 10px 4px;font-size:11.5px;color:var(--suave);line-height:1.5}
+.nav-rodape b{color:var(--petroleo)}
+
+.editor{flex:1;overflow:auto;min-width:0}
+.editor-in{max-width:760px;margin:0 auto;padding:26px 24px 120px}
+.ed-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.ed-cab h1{font-family:'Unimed Slab',Georgia,serif;font-size:24px;color:var(--petroleo);line-height:1.15}
+.ed-cab p{color:var(--suave);font-size:13px;margin-top:4px;line-height:1.5}
+.card{background:#fff;border:1px solid var(--borda);border-radius:18px;margin-bottom:12px}
+.card-cab{display:flex;align-items:center;gap:10px;padding:13px 16px}
+.card-cab h2{font-size:14.5px;font-weight:800;color:var(--petroleo);flex:1;min-width:0}
+.card-cab h2 small{display:block;font-size:12px;font-weight:600;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.card-corpo{padding:2px 16px 18px}
+.abre{cursor:pointer;border-radius:18px}
+.abre:hover{background:#fafaf8}
+.chip{flex-shrink:0;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#f0f0ee;color:#575756}
+.chip.novo{background:var(--laranja);color:#fff}.chip.oculta{background:#ececec;color:#868686}.chip.antiga{background:var(--citrico-100);color:#868a17}.chip.ok{background:var(--verde-50);color:var(--verde-700)}
+.data-box{width:46px;height:46px;border-radius:11px;background:#f2f2f0;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;color:var(--petroleo)}
+.data-box b{font-size:16px;font-weight:800;line-height:1}
+.data-box span{font-size:10px;font-weight:700;text-transform:uppercase;opacity:.75;margin-top:2px}
+.aberto .data-box{background:var(--verde);color:#fff;border-radius:11px 11px 0 11px}
+.ib{width:30px;height:30px;border-radius:8px;border:1px solid var(--borda);background:#fff;color:#6f6f6e;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ib:hover:not(:disabled){border-color:var(--verde);color:var(--verde)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib.perigo:hover{border-color:#d64545;color:#d64545}
+.grupo{display:flex;gap:4px;flex-shrink:0}
+.campo{margin-top:14px}
+.campo>label,.rot{display:block;font-size:10.5px;font-weight:800;color:var(--rotulo);letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.dica{font-size:12px;color:var(--suave);margin-top:6px;line-height:1.5}
+.cont{float:right;font-weight:600;letter-spacing:0;text-transform:none;color:#9c9b9b}
+.cont.passou{color:var(--laranja-escuro)}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=text],input[type=url],input[type=date],input[type=password],select,textarea{width:100%;height:40px;padding:0 12px;border:1.5px solid var(--borda);border-radius:10px;background:#fff;outline:none;transition:border-color .15s}
+textarea{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--verde)}
+.seg{display:flex;background:#f2f2f0;border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{flex:1;border:0;background:none;border-radius:8px;padding:8px 10px;font-size:12.5px;font-weight:700;color:#575756;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--petroleo);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.check{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--verde)}
+.campo>label.check{text-transform:none;letter-spacing:0;font-size:13px;color:var(--texto);margin:0}
+
+.rt{border:1.5px solid var(--borda);border-radius:10px;background:#fff;transition:border-color .15s}
+.rt:focus-within{border-color:var(--verde)}
+.rt-bar{display:flex;flex-wrap:wrap;gap:2px;padding:5px;border-bottom:1px solid #efefed;background:#fbfbfa;border-radius:10px 10px 0 0}
+.rt-bar button{min-width:30px;height:28px;border:0;border-radius:6px;background:none;font-weight:700;color:#575756;display:inline-flex;align-items:center;justify-content:center;padding:0 7px;font-size:13px}
+.rt-bar button:hover{background:#efefed}
+.rt-sep{width:1px;background:#e4e4e2;margin:4px 3px}
+.rt-ed{min-height:110px;padding:12px 14px;line-height:1.6;outline:none;font-size:14px}
+.rt-ed.curto{min-height:64px}
+.rt-ed p{margin:0 0 10px}.rt-ed p:last-child{margin:0}
+.rt-ed ul,.rt-ed ol{margin:6px 0 10px 20px}
+.rt-ed:empty:before{content:attr(data-ph);color:#9c9b9b}
+
+.item{border:1px solid #ececea;border-radius:12px;padding:12px;margin-top:10px;background:#fcfcfb}
+.item-cab{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.item-cab b{flex:1;font-size:12px;font-weight:800;color:var(--petroleo);text-transform:uppercase;letter-spacing:.05em}
+.add{display:inline-flex;align-items:center;gap:7px;margin-top:10px;height:36px;padding:0 14px;border:1.5px dashed #c6c6c5;border-radius:10px;background:none;font-weight:700;font-size:12.5px;color:#575756}
+.add:hover:not(:disabled){border-color:var(--verde);color:var(--verde);background:#f4faf6}
+.add:disabled{opacity:.45;cursor:default}
+.midia{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.thumb{width:96px;height:72px;border-radius:9px;background:#f2f2f0 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#9c9b9b;border:0;font-size:11px;font-weight:700}
+.flex{display:flex;gap:8px;align-items:center}
+.flex>input{flex:1;min-width:0}
+.mini{height:34px;padding:0 12px;border:1.5px solid var(--borda);border-radius:9px;background:#fff;font-weight:700;font-size:12.5px;color:#575756;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.mini:hover{border-color:var(--verde);color:var(--verde)}
+.bt{height:38px;padding:0 16px;border-radius:999px;border:0;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.bt.verde{background:var(--verde);color:#fff}
+.bt.verde:hover{background:var(--verde-600)}
+.bt.citrico{background:var(--citrico);color:var(--petroleo)}
+.bt.cinza{background:#fff;color:#575756;box-shadow:inset 0 0 0 1.5px var(--borda)}
+.bt.cinza:hover{box-shadow:inset 0 0 0 1.5px var(--verde);color:var(--verde)}
+.alerta{padding:10px 12px;border-radius:10px;background:#fef0e4;color:var(--laranja-escuro);font-size:12.5px;line-height:1.5;margin-top:10px}
+.alerta.info{background:var(--verde-50);color:var(--verde-700)}
+.vazio{padding:28px;text-align:center;color:var(--suave);border:1.5px dashed #d9d9d9;border-radius:14px;background:#fff;line-height:1.6}
+
+.prev{width:var(--pw,520px);flex-shrink:0;border-left:1px solid var(--borda);background:#e8e8e5;display:flex;flex-direction:column;min-height:0}
+.prev.fechado{display:none}
+.prev-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--borda);background:#f7f7f5}
+.prev-palco{flex:1;overflow:hidden;display:flex;justify-content:center;padding:14px;position:relative}
+.prev iframe{border:0;background:#fff;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.1);height:100%;width:100%}
+.prev:not(.celular) iframe{position:absolute;left:14px;top:14px;width:1280px;transform-origin:0 0;border-radius:14px}
+.prev.celular iframe{width:390px;flex-shrink:0}
+.prev.celular{--pw:440px}
+
+.modal-fundo{position:fixed;inset:0;background:rgba(0,30,25,.45);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff;border-radius:18px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.modal h3{font-size:18px;color:var(--petroleo);margin-bottom:6px}
+.modal p{color:var(--suave);line-height:1.55;font-size:13.5px}
+.modal pre{background:#f4f4f2;border-radius:10px;padding:12px;font-size:11.5px;overflow:auto;white-space:pre-wrap;word-break:break-all;max-height:200px;margin-top:8px}
+.modal-acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
+.login-fundo{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#00995d,#005941 60%,#00433f);display:flex;align-items:center;justify-content:center;padding:20px}
+.login{position:relative;background:#fff;border-radius:24px 24px 0 24px;width:min(400px,100%);padding:34px 30px 24px;box-shadow:0 30px 70px rgba(0,30,20,.3)}
+.login-folha{width:46px;height:46px;border-radius:12px 12px 0 12px;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.login-folha svg{width:28px}
+.login h1{font-family:'Unimed Slab',Georgia,serif;font-size:22px;color:var(--petroleo)}
+.login h1 em{font-style:normal;color:var(--verde)}
+.login>p{color:var(--suave);font-size:13px;margin:2px 0 18px}
+.login label:not(.check){display:block;font-size:10.5px;font-weight:800;color:var(--rotulo);letter-spacing:.09em;text-transform:uppercase;margin:12px 0 6px}
+.login input[type=text],.login input[type=password]{height:44px}
+.login-erro{min-height:18px;margin-top:10px;text-align:center;color:var(--laranja-escuro);font-weight:700;font-size:13px}
+.login-admin{display:block;margin:8px auto 0;border:0;background:none;color:var(--suave);font-size:12px;font-weight:700;text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--petroleo);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:13.5px;z-index:90;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:min(560px,92vw);text-align:center}
+
+@media (max-width:1240px){.prev{--pw:430px}}
+@media (max-width:1000px){.nav{width:72px;padding:12px 8px}.nav .cap,.sec>div:last-child,.nav-rodape{display:none}.sec{justify-content:center;padding:8px}.prev{position:fixed;inset:64px 0 0 auto;width:min(440px,100vw);z-index:30;box-shadow:-10px 0 30px rgba(0,0,0,.15)}.top .esconde{display:none}}
+@media (max-width:600px){.marca span{display:none}.tb.publicar span.txt{display:none}.linha{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="marca">
+      <div class="marca-ic"><svg aria-hidden="true" viewBox="835 106 188 127" fill="currentColor"><path id="pinheiro-path" d="M854.1,230h38c2.2,0,3.4-.7,4.6-2.2l24.7-33.5c.5-.7,1-1.5,1-2.4s-1.2-1.9-3.3-1.9h-14.2c-2.2,0-3.4-1-3.4-2.4s.5-1.7,1-2.4l22.6-30.4c.5-.7,1-1.5,1-2.4,0-1.4-1.2-2.4-3.4-2.4h-16.8c-2.2,0-3.4-.9-3.4-2.2s.5-1.9,1-2.6l22-29.2c1.2-1.5,2.9-2.1,4.5-2.1s3.3.5,4.5,2.1l22,29.2c.5.7,1,1.7,1,2.6,0,1.4-1.2,2.2-3.4,2.2h-16.8c-2.2,0-3.4,1-3.4,2.4s.5,1.7,1,2.4l22.6,30.4c.5.7,1,1.5,1,2.4,0,1.4-1.2,2.4-3.4,2.4h-14.2c-2.1,0-3.3.7-3.3,1.9s.5,1.7,1,2.4l24.7,33.5c1.2,1.5,2.6,2.2,4.6,2.2h38c2.7,0,4.3-1,4.3-2.7s-.5-2.1-1-2.7l-22.3-30.2c-.5-.7-1-1.5-1-2.4s1.2-1.9,3.3-1.9h26.7c2.7,0,4.1-1,4.1-2.7s-.5-2.1-1-2.7l-54.7-72.4c-1-1.4-2.1-2.1-4.5-2.1h-61.4c-1.5,0-3.3.3-4.5,2.1l-53,72.4c-.7,1-1,1.9-1,2.7,0,1.7,1.4,2.7,4.1,2.7h26.7c2.1,0,3.3.7,3.3,1.9s-.5,1.7-1,2.4l-22.3,30.2c-.5.7-1,1.7-1,2.7,0,1.7,1.5,2.7,4.3,2.7h0Z"/></svg></div>
+      <div><b>Montador · RUMO À <em>#NOVASEDE</em></b><span>Comunicação e Marketing · Unimed Uberlândia</span></div>
+    </div>
+    <div class="acoes">
+      <button type="button" class="tb" id="btn-previa" data-a="toggle-previa" aria-pressed="true"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Prévia</button>
+      <a class="tb esconde" href="index.html" target="_blank" rel="noopener">Ver página ↗</a>
+      <div class="menu-wrap">
+        <button type="button" class="tb" data-a="menu" aria-expanded="false" aria-haspopup="true" id="btn-mais">Mais ▾</button>
+        <div class="dropdown" id="menu-mais" role="menu">
+          <button type="button" role="menuitem" data-a="equipe">Equipe (usuários e senhas)</button>
+          <button type="button" role="menuitem" data-a="incorporar">Código para incorporar a página</button>
+          <hr>
+          <button type="button" role="menuitem" data-a="buscar-site">Buscar a versão publicada</button>
+          <button type="button" role="menuitem" data-a="exportar">Baixar backup (.json)</button>
+          <button type="button" role="menuitem" data-a="importar">Restaurar backup…</button>
+          <button type="button" role="menuitem" data-a="baixar-site">Baixar dados.json para o site</button>
+        </div>
+      </div>
+      <button type="button" class="tb" data-a="github" id="btn-gh"><span class="dot" id="gh-dot"></span>GitHub</button>
+      <button type="button" class="tb publicar" data-a="publicar" id="btn-publicar"><span class="pend" aria-hidden="true"></span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg><span class="txt">Publicar no site</span></button>
+    </div>
+  </header>
+  <div class="shell">
+    <nav class="nav" aria-label="Seções da página" id="nav"></nav>
+    <main class="editor" id="editor"></main>
+    <section class="prev" id="previa" aria-label="Prévia da página">
+      <div class="prev-bar">
+        <div class="seg" role="group" aria-label="Tamanho da prévia" style="flex:0 0 auto">
+          <button type="button" data-a="prev-modo" data-v="desktop" aria-pressed="true">Computador</button>
+          <button type="button" data-a="prev-modo" data-v="celular" aria-pressed="false">Celular</button>
+        </div>
+        <span style="font-size:11.5px;color:#6f6f6e;font-weight:600">Atualiza enquanto você edita</span>
+      </div>
+      <div class="prev-palco"><iframe id="frame" title="Prévia da página" src="index.html?preview=1"></iframe></div>
+    </section>
+  </div>
+</div>
+<input type="file" id="arquivo" accept="image/*" hidden>
+<input type="file" id="arquivo-multi" accept="image/*" multiple hidden>
+<input type="file" id="arquivo-json" accept=".json,application/json" hidden>
+<script src="novasede.js"></script>
+<script src="montador.js"></script>
+</body>
+</html>
