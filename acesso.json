@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "usuarios": [
+  {
+   "nome": "Laura",
+   "chave": {
+    "iv": "dQucW2eNeTxhBKSV",
+    "ct": "AAn2U2A6Uul/gNcFc2oOAO13zZuysf2wimaCWZeEac1V0QJ0UEYi0TlU3RfgrxqOQcUoTIAjVsYElIv1AuYizRJb2IY=",
+    "salt": "D0AHaJlLxk2C5DshXY5PSQ=="
+   }
+  }
+ ],
+ "cofre": {
+  "iv": "SQqYyONdYEW3GBtg",
+  "ct": "WPB26JwF55evQXyii+eudWs8wcPcisNfmVZyLpd6JyeeVpidoOqTkYC5PozbWTnoU1dVe5VCAIiDwN0hS/6W7ImizGxUGyOcG045sFn7VmA1EPYiomp0eTcJy+MDu8CPh3xYur57FcYXAJln0XYpx3YZ7PJSsEjdHw=="
+ }
+}
