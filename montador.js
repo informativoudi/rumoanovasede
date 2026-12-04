@@ -245,8 +245,8 @@
     var f = S.dados.ficha, imgs = f.imagens;
     var h = cabEditor('Ficha técnica', 'Informações fixas do projeto. Campos vazios não aparecem na página.');
     h += '<div class="card"><div class="card-cab"><h2>Informações</h2></div><div class="card-corpo">' +
-      campo('Endereço da sede', inp('ficha.endereco', f.endereco, 'Avenida…, nº…, Bairro…')) +
-      '<div class="linha">' + campo('Cidade', inp('ficha.cidade', f.cidade, 'Uberlândia - MG')) + campo('Tipo', inp('ficha.tipo', f.tipo, 'Construção Comercial - Sede Administrativa')) + '</div>' +
+      campo('Endereço da sede', inp('ficha.endereco', f.endereco, 'Avenida…, nº…, Bairro…', 'text', ' data-rr-blur')) +
+      '<div class="linha">' + campo('Cidade', inp('ficha.cidade', f.cidade, 'Uberlândia - MG', 'text', ' data-rr-blur')) + campo('Tipo', inp('ficha.tipo', f.tipo, 'Construção Comercial - Sede Administrativa')) + '</div>' +
       '<div class="linha">' + campo('Área construída', inp('ficha.areaConstruida', f.areaConstruida, '2.198,28 m²')) + campo('Área do terreno', inp('ficha.areaTerreno', f.areaTerreno, '5.947,45 m²')) + '</div>' +
       campo('Empresa responsável', inp('ficha.empresa', f.empresa, 'Nome da construtora'), f.empresa ? '' : 'Ainda vazio: a linha não aparece na página até ser preenchida.') +
       campo('Fase atual (opcional)', inp('ficha.fase', f.fase, 'Ex.: Terraplanagem'), 'Aparece num destaque abaixo das informações. Deixe vazio para esconder.') +
@@ -254,9 +254,16 @@
         return '<div class="flex" style="margin-top:8px">' + inp('ficha.extras.' + i + '.rotulo', x.rotulo, 'Rótulo (ex.: Previsão de entrega)') + inp('ficha.extras.' + i + '.valor', x.valor, 'Valor') + '<button type="button" class="ib perigo" data-a="remover" data-p="ficha.extras" data-i="' + i + '" aria-label="Remover">' + ic.del + '</button></div>';
       }).join('') + '<button type="button" class="add" data-a="add" data-p="ficha.extras" data-m="extra">' + ic.mais + 'Informação</button></div>') +
       '</div></div>';
-    h += '<div class="card"><div class="card-cab"><h2>Mapa</h2></div><div class="card-corpo">' +
-      campo('Link do trajeto (botão “Abrir trajeto no mapa”)', inp('ficha.mapaLink', f.mapaLink, 'https://maps.app.goo.gl/…', 'url'), 'Abre o aplicativo de mapas no celular.') +
-      campo('Endereço para o mapa incorporado (opcional)', inp('ficha.mapaBusca', f.mapaBusca, 'Vazio = usa o endereço e a cidade acima'), 'Use se o mapa não achar o endereço: dá para colar as coordenadas, ex.: -18.9, -48.2') +
+    var mf = N.mapaFonte(f);
+    var usando = !mf ? '<div class="alerta">O mapa não tem localização. Preencha o endereço acima ou cole o mapa abaixo.</div>' :
+      mf.tipo === 'embed' ? '<div class="alerta info">✓ O mapa usa o código do Google Maps colado abaixo (posição exata).</div>' :
+      mf.tipo === 'coord' ? '<div class="alerta info">✓ O mapa usa as coordenadas ' + esc(mf.q) + '.</div>' :
+      '<div class="alerta info">O mapa está procurando: <b>' + esc(mf.q) + '</b>. Se o ponto aparecer no lugar errado, cole o código do Google Maps no campo abaixo.</div>';
+    var curto = /goo\.gl|g\.co\//i.test(f.mapaLink || '') && !f.mapaBusca ? '<div class="dica">O link curto do celular (maps.app.goo.gl) serve só para o botão: ele não diz ao mapa onde fica.</div>' : '';
+    h += '<div class="card"><div class="card-cab"><h2>Mapa</h2></div><div class="card-corpo">' + usando +
+      campo('Posição do mapa (código do Google Maps, coordenadas ou endereço)', area('ficha.mapaBusca', f.mapaBusca, 'Cole aqui o código <iframe…> do Google Maps', ' rows="3" data-rr-blur style="min-height:72px;font-size:12.5px"'),
+        'Para a posição exata: abra o local no <b>Google Maps</b> › <b>Compartilhar</b> › <b>Incorporar um mapa</b> › <b>Copiar HTML</b> e cole aqui. Também vale coordenadas (ex.: -18.9186, -48.2772) ou um endereço. Vazio = usa o endereço da sede.') +
+      campo('Link do botão “Abrir trajeto no mapa”', inp('ficha.mapaLink', f.mapaLink, 'https://maps.app.goo.gl/…', 'url', ' data-rr-blur'), 'Abre o aplicativo de mapas no celular. Pode ser o link curto do Google Maps.') + curto +
       '</div></div>';
     h += '<div class="card"><div class="card-cab"><h2>Imagens do projeto<small>' + imgs.length + '/' + MAX_IMAGENS + ' · seguem a evolução: terreno e projeto, depois a construção</small></h2></div><div class="card-corpo">' +
       (imgs.length ? '' : '<div class="dica" style="margin:0">Nenhuma imagem ainda.</div>') +

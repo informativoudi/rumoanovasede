@@ -50,6 +50,7 @@ O token fica no `acesso.json` criptografado com uma chave da equipe; cada senha 
 - **Novo comunicado enviado por e-mail:** montador › Últimas atualizações › **Nova atualização** › título, data, resumo e o link (ou o texto completo) › **Publicar no site**.
 - A ordem é sempre pela data. A mais recente ganha a etiqueta **Novo** por 5 dias. A página mostra as 4 últimas; o resto fica em **Ver anteriores**.
 - Para tirar uma atualização do ar sem apagar, marque **Ocultar da página**.
+- **Mapa:** Ficha técnica › Mapa › cole o código do Google Maps (**Compartilhar › Incorporar um mapa › Copiar HTML**) para a posição exata. Também aceita coordenadas ou um endereço. O link curto do celular (`maps.app.goo.gl`) serve só para o botão "Abrir trajeto no mapa".
 - **Imagens do projeto:** Ficha técnica › Adicionar imagens. Escreva a legenda e a descrição de cada uma (a descrição é lida por leitores de tela).
 - **Dúvidas:** adicione, edite e use as setas para reordenar.
 - O botão laranja no **Publicar no site** indica que há alterações que ainda não estão no site.

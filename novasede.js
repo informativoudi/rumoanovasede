@@ -104,15 +104,43 @@
   }
 
   // ---------- Mapa ----------
+  // Descobre o mapa a partir do que a equipe colar: código de incorporação do Google Maps,
+  // link de incorporação, link completo do Google Maps, coordenadas ou endereço em texto.
+  // Links curtos (maps.app.goo.gl) não dizem onde fica: nesses casos vale o endereço.
+  function lerMapa(v) {
+    v = String(v || '').trim();
+    if (!v) return null;
+    var src = /<iframe[^>]+src=["']([^"']+)["']/i.exec(v);
+    if (src) v = src[1].replace(/&amp;/g, '&');
+    if (/^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed\?/i.test(v)) return { tipo: 'embed', url: v };
+    var c = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(v) || /@(-?\d+\.\d+),\s*(-?\d+\.\d+)/.exec(v) || /^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/.exec(v);
+    if (c) return { tipo: 'coord', q: c[1] + ',' + c[2] };
+    if (/^https?:\/\//i.test(v)) {
+      if (/goo\.gl|g\.co\//i.test(v)) return null;
+      var q = /[?&](?:q|query|daddr)=([^&]+)/.exec(v);
+      if (q) return { tipo: 'busca', q: decodeURIComponent(q[1].replace(/\+/g, ' ')) };
+      var pl = /\/maps\/place\/([^/@?]+)/.exec(v);
+      if (pl) return { tipo: 'busca', q: decodeURIComponent(pl[1].replace(/\+/g, ' ')) };
+      return null;
+    }
+    return { tipo: 'busca', q: v };
+  }
+  function limparEndereco(t) { return String(t || '').replace(/\bn[º°o]\.?\s*/gi, '').replace(/\s+/g, ' ').trim(); }
+  function mapaFonte(f) {
+    return lerMapa(f.mapaBusca) || lerMapa(f.mapaLink) ||
+      (f.endereco ? { tipo: 'endereco', q: limparEndereco([f.endereco, f.cidade].filter(Boolean).join(', ')) } : null);
+  }
   function mapaEmbed(f) {
-    var q = (f.mapaBusca || '').trim() || [f.endereco, f.cidade].filter(Boolean).join(', ');
-    return q ? 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&z=16&output=embed' : '';
+    var m = mapaFonte(f);
+    if (!m) return '';
+    return m.tipo === 'embed' ? m.url : 'https://maps.google.com/maps?q=' + encodeURIComponent(m.q) + '&z=17&output=embed';
   }
   function mapaLink(f) {
     var u = urlSegura(f.mapaLink);
     if (u) return u;
-    var q = [f.endereco, f.cidade].filter(Boolean).join(', ');
-    return q ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) : '';
+    var m = mapaFonte(f);
+    if (!m || m.tipo === 'embed') return '';
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.q);
   }
 
   // ---------- Peças ----------
@@ -129,7 +157,7 @@
     var a = d.abertura || {};
     return '<header class="ns-topo"><div class="ns-wrap ns-topo-in">' +
       '<a class="ns-marca" href="#inicio" data-rolar="inicio" aria-label="' + esc(a.titulo || 'Início') + ', voltar ao topo">' +
-      '<img src="assets/img/unimed-verde.svg" alt="Unimed Uberlândia" width="96" height="35"><span class="ns-marca-sep" aria-hidden="true"></span><b>' + esc(a.titulo || 'RUMO À #NOVASEDE') + '</b></a>' +
+      '<img src="assets/img/grupo-unimed.svg" alt="Grupo Unimed Uberlândia" width="200" height="32"><span class="ns-marca-sep" aria-hidden="true"></span><b>' + esc(a.titulo || 'RUMO À #NOVASEDE') + '</b></a>' +
       '<nav class="ns-menu" aria-label="Seções da página"><ul>' + MENU.map(function (m) {
         return '<li><a href="#' + m.id + '" data-rolar="' + m.id + '">' + esc(m.rotulo) + '</a></li>';
       }).join('') + '</ul></nav></div></header>';
@@ -246,7 +274,7 @@
 
   function rodape(d) {
     var r = d.rodape || {};
-    return '<footer class="ns-rodape"><div class="ns-wrap ns-rodape-in"><img src="assets/img/unimed-branco.svg" alt="Unimed Uberlândia" width="110" height="40">' +
+    return '<footer class="ns-rodape"><div class="ns-wrap ns-rodape-in"><img src="assets/img/grupo-unimed-branco.svg" alt="Grupo Unimed Uberlândia" width="225" height="36" loading="lazy">' +
       '<p>' + esc(r.texto || 'Comunicação e Marketing · Unimed Uberlândia') + '</p></div></footer>';
   }
 
@@ -326,7 +354,7 @@
 
   window.NovaSede = {
     render: render, sanitizar: sanitizar, urlSegura: urlSegura, dataExtenso: dataExtenso,
-    atualizacoesPublicas: atualizacoesPublicas, diasDesde: diasDesde, DIAS_NOVO: DIAS_NOVO, VISIVEIS: VISIVEIS, MENU: MENU
+    atualizacoesPublicas: atualizacoesPublicas, mapaFonte: mapaFonte, diasDesde: diasDesde, DIAS_NOVO: DIAS_NOVO, VISIVEIS: VISIVEIS, MENU: MENU
   };
 
   // ---------- Inicialização da página ----------
