@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-04T15:38:13.893Z",
+ "atualizado": "2026-12-04T17:20:35.579Z",
  "abertura": {
   "selo": "Página oficial",
   "titulo": "RUMO À #NOVASEDE",
@@ -46,7 +46,7 @@
  "ficha": {
   "endereco": "Avenida do Balsamo, nº 101, Bairro Tubalina e Quartel",
   "cidade": "Uberlândia - MG",
-  "mapaBusca": "",
+  "mapaBusca": "<iframe src=\"https://www.google.com/maps/embed?pb=!4v1796404820739!6m8!1m7!1sZA0eN-WDNYEX3XiqkxQ6xg!2m2!1d-18.91828867437014!2d-48.30980110958411!3f241.97!4f3.180000000000007!5f0.7820865974627469\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
   "mapaLink": "https://maps.app.goo.gl/3FhciyGPEYtzMvky5",
   "tipo": "Construção Comercial - Sede Administrativa",
   "areaConstruida": "2.198,28 m²",
