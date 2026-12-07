@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-07T17:09:18.573Z",
+ "atualizado": "2026-12-07T17:15:33.555Z",
  "abertura": {
   "selo": "Página oficial",
   "titulo": "RUMO À #NOVASEDE",
@@ -103,14 +103,14 @@
     "resposta": "<p>Use o formulário logo abaixo. As dúvidas mais frequentes passam a fazer parte desta lista.</p>"
    }
   ],
-  "formTexto": "Não encontrou sua dúvida? Envie pelo formulário.",
-  "formBotao": "Enviar uma dúvida",
+  "formTexto": "Não encontrou a informação que procura?    ",
+  "formBotao": "Envie sua dúvida",
   "formLink": "https://forms.cloud.microsoft/r/4ke9smYGkf"
  },
  "pesquisa": {
   "selo": "Pesquisa de Expectativas",
   "titulo": "Quais são as suas expectativas?",
-  "texto": "<p>Queremos compreender as expectativas, necessidades e percepções em relação à mudança para a nova sede administrativa.</p><p>As informações coletadas contribuem para apoiar o planejamento do projeto e orientar decisões relacionadas a deslocamento, infraestrutura, espaços de trabalho e comunicação sobre a mudança.</p>",
+  "texto": "<p>Queremos compreender as suas expectativas, necessidades e percepções em relação à mudança para a nova sede administrativa.</p><p>As informações coletadas contribuem para apoiar o planejamento do projeto e orientar decisões relacionadas a deslocamento, infraestrutura, espaços de trabalho e comunicação sobre a mudança.</p>",
   "botao": "Responder à pesquisa",
   "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNLciQZ4_EmfBkJF6Uc4hRWm-z8K1tBBmU5abV7nB2hUOUlTUUlFSlZUNDQ0WFlNOFpDVkwwM1JHSi4u",
   "oculta": false
