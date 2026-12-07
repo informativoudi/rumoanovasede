@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-07T14:45:45.998Z",
+ "atualizado": "2026-12-07T17:09:18.573Z",
  "abertura": {
   "selo": "Página oficial",
   "titulo": "RUMO À #NOVASEDE",
@@ -86,6 +86,11 @@
     "id": "q2",
     "pergunta": "Qual é o tamanho da Nova Sede?",
     "resposta": "<p>A Nova Sede terá <strong>2.198,28 m² de área construída</strong>, em um terreno de <strong>5.947,45 m²</strong>.</p>"
+   },
+   {
+    "id": "q-qeti3mi",
+    "pergunta": "Vamos ter uma sala de descompressão?",
+    "resposta": "<p><strong>Sim, teremos.</strong>&nbsp;Essa é uma das iniciativas pensadas para contribuir com o bem-estar dos colaboradores e oferecer ambientes adequados para diferentes momentos da rotina de trabalho, incluindo pausas e descanso no horário de almoço, por exemplo.&nbsp;</p>"
    },
    {
     "id": "q3",
