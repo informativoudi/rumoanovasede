@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-04T17:23:37.173Z",
+ "atualizado": "2026-12-07T14:45:45.998Z",
  "abertura": {
   "selo": "Página oficial",
   "titulo": "RUMO À #NOVASEDE",
@@ -23,7 +23,7 @@
   {
    "id": "at-inicio",
    "criado": "2026-12-02T18:00:00.000Z",
-   "data": "2026-12-02",
+   "data": "2026-12-11",
    "titulo": "A página oficial da Nova Sede está no ar",
    "resumo": "A partir de agora, todas as informações sobre o projeto ficam reunidas aqui: os comunicados enviados por e-mail, a ficha técnica e as respostas para as principais dúvidas.",
    "modo": "texto",
@@ -40,6 +40,17 @@
    "modo": "texto",
    "link": "",
    "texto": "<p>Neste mês de novembro, a Prefeitura emitiu o Alvará de Construção da obra. Com essa autorização, o projeto que planejamos por tanto tempo começa a sair do papel.​</p><p>Daqui em diante, vamos compartilhar cada etapa da construção, com fotos, novidades e marcos importantes, da fundação à inauguração.​</p><p>Essa sede será de todos nós, e é muito bom saber que acompanharemos juntos cada novo tijolo dessa história.​</p><p>Acompanhe os próximos comunicados nos canais oficiais. A obra está só começando!​&nbsp;&nbsp;</p>",
+   "oculta": false
+  },
+  {
+   "id": "at-vgv4wpe",
+   "criado": "2026-12-07T14:41:14.216Z",
+   "data": "2026-12-07",
+   "titulo": "O que estamos construindo juntos",
+   "resumo": "Mais do que uma obra, a Nova Sede representa o futuro que estamos construindo juntos. Entenda mais detalhes sobre a importância dessa evolução.",
+   "modo": "texto",
+   "link": "",
+   "texto": "<p>Quando falamos da Nova Sede, é comum pensar logo na obra, com máquinas no terreno e a estrutura ganhando forma.​ Mas o que estamos construindo vai muito além das paredes.​ \n<br>\n<br>A Nova Sede nasce de tudo o que já construímos juntos ao longo dos anos e do futuro que queremos continuar escrevendo como cooperativa. Ela abre um novo capítulo, pensado para acompanhar o crescimento da Unimed Uberlândia e fortalecer a forma como trabalhamos e nos relacionamos no dia a dia.​\n<br>\n<br>Mais do que reunir as equipes administrativas em um só endereço, o objetivo é aproximar as pessoas. Os ambientes estão sendo planejados para favorecer os encontros e a colaboração, com mais conforto, convivência e bem-estar em cada momento da rotina.​\n<br>\n<br>E essa jornada está só começando. A cada etapa, vamos compartilhar com você os avanços, as conquistas e os aprendizados do caminho. Afinal, a sede é de todos nós.​</p>",
    "oculta": false
   }
  ],
