@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-02T18:00:00.000Z",
+ "atualizado": "2026-12-09T17:38:06.119Z",
  "abertura": {
   "selo": "Página oficial",
   "titulo": "RUMO À #NOVASEDE",
@@ -23,27 +23,55 @@
   {
    "id": "at-inicio",
    "criado": "2026-12-02T18:00:00.000Z",
-   "data": "2026-12-02",
+   "data": "2026-12-11",
    "titulo": "A página oficial da Nova Sede está no ar",
    "resumo": "A partir de agora, todas as informações sobre o projeto ficam reunidas aqui: os comunicados enviados por e-mail, a ficha técnica e as respostas para as principais dúvidas.",
    "modo": "texto",
    "link": "",
    "texto": "<p>Para manter cooperados e colaboradores bem informados sobre o andamento do projeto da Nova Sede, reunimos tudo em um só endereço.</p><p>Nesta página você encontra:</p><ul><li><strong>Últimas atualizações:</strong> cada comunicado enviado por e-mail também aparece aqui, do mais recente para o mais antigo.</li><li><strong>Ficha técnica:</strong> endereço, metragem e imagens que acompanham a evolução do projeto.</li><li><strong>Principais dúvidas:</strong> respostas às perguntas mais frequentes e um formulário para enviar a sua.</li><li><strong>Pesquisa de Expectativas:</strong> um espaço para você contar o que espera da mudança.</li></ul><p>Acompanhe por aqui cada etapa do projeto.</p>",
    "oculta": false
+  },
+  {
+   "id": "at-rk795jg",
+   "criado": "2026-12-04T15:30:53.270Z",
+   "data": "2026-11-23",
+   "titulo": "A construção da nossa Nova Sede Administrativa vai começar!​",
+   "resumo": "Alvará foi emitido pela Prefeitura e agora podemos iniciar as obras",
+   "modo": "texto",
+   "link": "",
+   "texto": "<p>Neste mês de novembro, a Prefeitura emitiu o Alvará de Construção da obra. Com essa autorização, o projeto que planejamos por tanto tempo começa a sair do papel.​</p><p>Daqui em diante, vamos compartilhar cada etapa da construção, com fotos, novidades e marcos importantes, da fundação à inauguração.​</p><p>Essa sede será de todos nós, e é muito bom saber que acompanharemos juntos cada novo tijolo dessa história.​</p><p>Acompanhe os próximos comunicados nos canais oficiais. A obra está só começando!​&nbsp;&nbsp;</p>",
+   "oculta": false
+  },
+  {
+   "id": "at-vgv4wpe",
+   "criado": "2026-12-07T14:41:14.216Z",
+   "data": "2026-12-07",
+   "titulo": "O que estamos construindo juntos",
+   "resumo": "Mais do que uma obra, a Nova Sede representa o futuro que estamos construindo juntos. Entenda mais detalhes sobre a importância dessa evolução.",
+   "modo": "texto",
+   "link": "",
+   "texto": "<p>Quando falamos da Nova Sede, é comum pensar logo na obra, com máquinas no terreno e a estrutura ganhando forma.​ Mas o que estamos construindo vai muito além das paredes.​ \n<br>\n<br>A Nova Sede nasce de tudo o que já construímos juntos ao longo dos anos e do futuro que queremos continuar escrevendo como cooperativa. Ela abre um novo capítulo, pensado para acompanhar o crescimento da Unimed Uberlândia e fortalecer a forma como trabalhamos e nos relacionamos no dia a dia.​\n<br>\n<br>Mais do que reunir as equipes administrativas em um só endereço, o objetivo é aproximar as pessoas. Os ambientes estão sendo planejados para favorecer os encontros e a colaboração, com mais conforto, convivência e bem-estar em cada momento da rotina.​\n<br>\n<br>E essa jornada está só começando. A cada etapa, vamos compartilhar com você os avanços, as conquistas e os aprendizados do caminho. Afinal, a sede é de todos nós.​</p>",
+   "oculta": false
   }
  ],
  "ficha": {
   "endereco": "Avenida do Balsamo, nº 101, Bairro Tubalina e Quartel",
   "cidade": "Uberlândia - MG",
-  "mapaBusca": "",
-  "mapaLink": "https://maps.app.goo.gl/wwg3duVSwyMkPhKg9",
+  "mapaBusca": "https://www.google.com/maps/embed?pb=!4v1796404820739!6m8!1m7!1sZA0eN-WDNYEX3XiqkxQ6xg!2m2!1d-18.91828867437014!2d-48.30980110958411!3f241.97!4f3.180000000000007!5f0.7820865974627469\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"",
+  "mapaLink": "https://maps.app.goo.gl/3FhciyGPEYtzMvky5",
   "tipo": "Construção Comercial - Sede Administrativa",
   "areaConstruida": "2.198,28 m²",
   "areaTerreno": "5.947,45 m²",
   "empresa": "",
   "fase": "",
   "extras": [],
-  "imagens": []
+  "imagens": [
+   {
+    "url": "imagens/2958b2c414f19328.jpg",
+    "legenda": "Visita ao terreno em 01/12",
+    "alt": "Área do terreno destinada à construção da Nova Sede, com solo terraplanado e preparado para as próximas etapas da obra. À esquerda, destaca-se um reservatório branco instalado próximo ao muro perimetral. Estacas de marcação estão distribuídas sobre o terreno. Ao fundo, há vegetação e a paisagem urbana da cidade. O céu está encoberto por nuvens, compondo o cenário do local onde será implantada a nova estrutura."
+   }
+  ]
  },
  "duvidas": {
   "titulo": "Principais dúvidas",
@@ -60,6 +88,11 @@
     "resposta": "<p>A Nova Sede terá <strong>2.198,28 m² de área construída</strong>, em um terreno de <strong>5.947,45 m²</strong>.</p>"
    },
    {
+    "id": "q-qeti3mi",
+    "pergunta": "Vamos ter uma sala de descompressão?",
+    "resposta": "<p><strong>Sim, teremos.</strong>&nbsp;Essa é uma das iniciativas pensadas para contribuir com o bem-estar dos colaboradores e oferecer ambientes adequados para diferentes momentos da rotina de trabalho, incluindo pausas e descanso no horário de almoço, por exemplo.&nbsp;</p>"
+   },
+   {
     "id": "q3",
     "pergunta": "Onde acompanho as novidades do projeto?",
     "resposta": "<p>Aqui mesmo. Cada comunicado enviado por e-mail sobre a Nova Sede também é publicado na seção <strong>Últimas atualizações</strong>, do mais recente para o mais antigo.</p>"
@@ -70,16 +103,16 @@
     "resposta": "<p>Use o formulário logo abaixo. As dúvidas mais frequentes passam a fazer parte desta lista.</p>"
    }
   ],
-  "formTexto": "Não encontrou sua dúvida? Envie pelo formulário.",
-  "formBotao": "Enviar uma dúvida",
+  "formTexto": "Não encontrou a informação que procura?    ",
+  "formBotao": "Envie sua dúvida",
   "formLink": "https://forms.cloud.microsoft/r/4ke9smYGkf"
  },
  "pesquisa": {
   "selo": "Pesquisa de Expectativas",
   "titulo": "Quais são as suas expectativas?",
-  "texto": "<p>Queremos compreender as expectativas, necessidades e percepções em relação à mudança para a nova sede administrativa.</p><p>As informações coletadas contribuem para apoiar o planejamento do projeto e orientar decisões relacionadas a deslocamento, infraestrutura, espaços de trabalho e comunicação sobre a mudança.</p>",
+  "texto": "<p>Queremos compreender as suas expectativas, necessidades e percepções em relação à mudança para a nova sede administrativa.</p><p>As informações coletadas contribuem para apoiar o planejamento do projeto e orientar decisões relacionadas a deslocamento, infraestrutura, espaços de trabalho e comunicação sobre a mudança.</p>",
   "botao": "Responder à pesquisa",
-  "link": "https://forms.cloud.microsoft/Pages/DesignPageV2.aspx?subpage=design&FormId=WNLciQZ4_EmfBkJF6Uc4hRWm-z8K1tBBmU5abV7nB2hUOUlTUUlFSlZUNDQ0WFlNOFpDVkwwM1JHSi4u&Token=806208dfedbe4b899db214eb973246ab",
+  "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNLciQZ4_EmfBkJF6Uc4hRWm-z8K1tBBmU5abV7nB2hUOUlTUUlFSlZUNDQ0WFlNOFpDVkwwM1JHSi4u",
   "oculta": false
  },
  "report": {
