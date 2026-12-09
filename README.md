@@ -58,9 +58,13 @@ O token fica no `acesso.json` criptografado com uma chave da equipe; cada senha 
 
 Aberto pelo computador (arquivo baixado, fora do GitHub Pages), o montador entra em **modo de teste**: dá para editar e ver a prévia, mas publicar exige o GitHub.
 
-## Incorporar em outro site
+## Colocar no Framer
 
-A página funciona sozinha no endereço do Pages. Para colocá-la dentro da intranet, do Framer ou do SharePoint, use **Mais › Código para incorporar a página**: o código ajusta a altura do iframe sozinho e faz o menu rolar a página de fora.
+**Jeito recomendado: Embed › URL.** No Framer, coloque um bloco **Embed**, escolha **URL** e cole `https://informativoudi.github.io/rumoanovasede/`. Largura **Fill** e altura **100vh** (a tela toda). A página rola por dentro do bloco, com o menu fixo no topo, e os botões levam às seções.
+
+**Alternativa: altura automática (Embed › HTML).** Em **Mais › Colocar no Framer**, abra "Alternativa" e copie o código. O bloco cresce junto com a página e quem rola é a página do Framer. Só funciona se o Framer não isolar o código numa caixa própria; se a página tremer ou o menu não rolar, volte para o jeito recomendado.
+
+Links diretos (`?atualizacao=ID`, `#duvidas`) funcionam no endereço do GitHub Pages; no modo URL do Framer eles não são repassados.
 
 ## Indicadores e dados pessoais
 

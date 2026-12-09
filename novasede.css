@@ -186,6 +186,10 @@ button{font:inherit;cursor:pointer}
 .ns-rodape-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px;font-size:14px}
 .ns-rodape img{width:auto;height:36px}
 
+/* Dentro do embed (Framer/intranet): quem rola é a página de fora */
+.ns-embed{scroll-behavior:auto}
+.ns-embed .ns-topo{position:static}
+
 /* Prévia no montador: sem rolagem suave para acompanhar a edição */
 .ns-previa{scroll-behavior:auto}
 

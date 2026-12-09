@@ -290,12 +290,20 @@
 
   // ---------- Interação ----------
   function noIframe() { try { return window.parent !== window; } catch (e) { return true; } }
+  // Modo "altura automática" (embed com script, ?embed=altura): o site de fora cresce junto com a página
+  // e é ele quem rola. Sem esse parâmetro, a página se comporta como um site normal, mesmo dentro de
+  // um iframe (Embed › URL do Framer): rola por dentro e o menu fica preso no topo.
+  var MODO_ALTURA = noIframe() && /[?&]embed=altura\b/.test(location.search);
+  function alturaTopo() {
+    var t = document.querySelector('.ns-topo');
+    return t && getComputedStyle(t).position === 'sticky' ? t.offsetHeight + 8 : 0;
+  }
   function rolar(id) {
     var alvo = document.getElementById(id);
     if (!alvo) return;
     var y = alvo.getBoundingClientRect().top + window.scrollY - (id === 'inicio' ? 0 : 12);
-    if (noIframe()) window.parent.postMessage({ tipo: 'novasede:rolar', y: Math.max(0, y) }, '*');
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    if (MODO_ALTURA) window.parent.postMessage({ tipo: 'novasede:rolar', y: Math.max(0, y) }, '*');
+    else window.scrollTo({ top: Math.max(0, y) - (id === 'inicio' ? 0 : alturaTopo()), behavior: 'smooth' });
     if (id !== 'inicio') { var h = alvo.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   }
   // Indicadores: a página não coleta dados de quem acessa. Ela só avisa o clique
@@ -313,7 +321,7 @@
     var art = document.getElementById('at-' + id);
     if (art && art.closest('#ns-antigas')) mostrarAntigas(true);
     if (bt) { bt.setAttribute('aria-expanded', 'true'); var t = document.getElementById('at-txt-' + id); if (t) t.hidden = false; bt.innerHTML = 'Recolher comunicado' + icone('seta', 15); }
-    if (rolarAte && art) setTimeout(function () { var y = art.getBoundingClientRect().top + window.scrollY - 16; if (noIframe()) window.parent.postMessage({ tipo: 'novasede:rolar', y: y }, '*'); window.scrollTo(0, y); }, 60);
+    if (rolarAte && art) setTimeout(function () { var y = art.getBoundingClientRect().top + window.scrollY - 16; if (MODO_ALTURA) window.parent.postMessage({ tipo: 'novasede:rolar', y: y }, '*'); else window.scrollTo(0, y - alturaTopo()); }, 60);
     avisarAltura();
   }
   function mostrarAntigas(sim) {
@@ -341,15 +349,25 @@
   }
 
   // ---------- Altura para incorporar (iframe) ----------
-  var ultimaAltura = 0;
+  var ultimaAltura = 0, historico = [], travadoAte = 0, tAltura = null;
   function avisarAltura() {
-    if (!noIframe()) return;
-    requestAnimationFrame(function () {
-      var h = Math.ceil(document.documentElement.scrollHeight);
-      if (Math.abs(h - ultimaAltura) < 2) return;
+    if (!MODO_ALTURA) return;
+    clearTimeout(tAltura);
+    tAltura = setTimeout(function () {
+      // mede o conteúdo (não a janela): dentro do iframe a janela tem a altura que o site de fora deu
+      var h = Math.ceil(document.body.getBoundingClientRect().height);
+      var agora = Date.now();
+      if (Math.abs(h - ultimaAltura) < 4) return;
+      // Trava contra o vai-e-volta (barra de rolagem que aparece e some no site de fora):
+      // se a altura voltar a um valor recente, fica com a maior e não muda por 1,5 s.
+      historico = historico.filter(function (x) { return agora - x.t < 2000; });
+      var voltou = historico.some(function (x) { return Math.abs(x.h - h) < 4; });
+      historico.push({ h: h, t: agora });
+      if (agora < travadoAte && h < ultimaAltura) return;
+      if (voltou) { travadoAte = agora + 1500; h = Math.max(h, ultimaAltura); if (h === ultimaAltura) return; }
       ultimaAltura = h;
       window.parent.postMessage({ tipo: 'novasede:altura', altura: h }, '*');
-    });
+    }, 120);
   }
 
   window.NovaSede = {
@@ -358,9 +376,22 @@
   };
 
   // ---------- Inicialização da página ----------
+  // Vai até uma seção (#duvidas) ou atualização (#at-…), também dentro do embed do Framer.
+  function irPara(hash) {
+    var id = decodeURIComponent(String(hash || '').replace(/^#/, ''));
+    if (!id || id === 'inicio') return;
+    if (/^at-/.test(id) && document.getElementById(id)) { abrirAtualizacao(id.slice(3), true); return; }
+    if (document.getElementById(id)) rolar(id);
+  }
+
   function iniciarPagina() {
     var raiz = document.getElementById('novasede');
     if (!raiz) return;
+    if (MODO_ALTURA) document.documentElement.classList.add('ns-embed');
+    window.addEventListener('message', function (e) {
+      var d = e.data; if (!d || typeof d !== 'object') return;
+      if (d.tipo === 'novasede:ir' && d.hash) irPara(d.hash);
+    });
     var params = new URLSearchParams(location.search);
     if ('ResizeObserver' in window) new ResizeObserver(avisarAltura).observe(document.body);
     window.addEventListener('load', avisarAltura);
@@ -385,8 +416,10 @@
       .then(function (dados) {
         render(raiz, dados, {});
         var at = params.get('atualizacao');
-        if (at) abrirAtualizacao(at, true);
-        else if (location.hash) { var a = document.getElementById(location.hash.slice(1)); if (a) a.scrollIntoView(); }
+        if (at) { abrirAtualizacao(at, true); setTimeout(function () { abrirAtualizacao(at, true); }, 700); }
+        else if (location.hash) { irPara(location.hash); setTimeout(function () { irPara(location.hash); }, 700); }
+        if (MODO_ALTURA) window.parent.postMessage({ tipo: 'novasede:pronto-site' }, '*');
+        avisarAltura();
       })
       .catch(function () {
         raiz.innerHTML = '<div class="ns-aviso">Não foi possível carregar a página agora. Tente atualizar.</div>';

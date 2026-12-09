@@ -837,12 +837,20 @@
     if (g.owner && g.repo) return 'https://' + g.owner.toLowerCase() + '.github.io/' + g.repo + '/';
     return 'https://SEU-USUARIO.github.io/SEU-REPOSITORIO/';
   }
+  // Código do bloco Embed (HTML) do Framer: cria o iframe, ajusta a altura sozinho,
+  // faz o menu rolar a página do Framer e repassa links diretos (#duvidas, ?atualizacao=…).
+  function snippetFramer(u) {
+    return '<div style="width:100%">\n  <iframe id="novasede" title="RUMO À #NOVASEDE"\n    style="width:100%;height:3200px;border:0;display:block;overflow:hidden"\n    scrolling="no" allow="clipboard-write"></iframe>\n</div>\n<script>\n(function () {\n  var BASE = "' + u + '";\n  var TOPO = 0; // altura do menu fixo do Framer, se houver (ex.: 72)\n  var f = document.getElementById("novasede");\n  var origem = new URL(BASE).origin;\n  var q = new URLSearchParams("embed=altura");\n  var pg = new URLSearchParams(location.search);\n  if (pg.get("atualizacao")) q.set("atualizacao", pg.get("atualizacao"));\n  f.src = BASE + "?" + q.toString() + location.hash;\n  window.addEventListener("message", function (e) {\n    if (e.origin !== origem || !e.data) return;\n    if (e.data.tipo === "novasede:altura") {\n      var h = parseInt(e.data.altura, 10);\n      if (h > 200) f.style.height = h + "px";\n    }\n    if (e.data.tipo === "novasede:rolar") {\n      var y = f.getBoundingClientRect().top + window.scrollY + e.data.y - TOPO;\n      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });\n    }\n  });\n  window.addEventListener("hashchange", function () {\n    f.contentWindow.postMessage({ tipo: "novasede:ir", hash: location.hash }, origem);\n  });\n})();\n<\/script>';
+  }
   function modalIncorporar() {
     var u = urlSite();
-    var code = '<div style="width:100%">\n  <iframe id="novasede" src="' + u + '" title="RUMO À #NOVASEDE"\n    style="width:100%;height:3200px;border:0;display:block;overflow:hidden" scrolling="no"></iframe>\n</div>\n<script>\n(function () {\n  var f = document.getElementById("novasede");\n  window.addEventListener("message", function (e) {\n    if (!e.data) return;\n    if (e.data.tipo === "novasede:altura") {\n      var h = parseInt(e.data.altura, 10);\n      if (h > 200) f.style.height = h + "px";\n    }\n    if (e.data.tipo === "novasede:rolar") {\n      var y = f.getBoundingClientRect().top + window.scrollY + e.data.y;\n      window.scrollTo({ top: y, behavior: "smooth" });\n    }\n  });\n})();\n<\/script>';
-    modal('<h3>Endereço e código para incorporar</h3><p>A página funciona sozinha no endereço abaixo. Se for colocá-la dentro de outro site (Framer, intranet, SharePoint), use o código: ele ajusta a altura sozinho.</p>' +
-      '<div class="campo"><label>Endereço da página</label><div class="flex"><input type="text" readonly value="' + esc(u) + '" id="u1"><button type="button" class="mini" data-copia="u1">Copiar</button></div></div>' +
-      '<div class="campo"><label>Código (bloco Embed / HTML)</label><pre id="s1">' + esc(code) + '</pre><button type="button" class="mini" data-copia="s1" style="margin-top:6px">Copiar</button></div>' +
+    modal('<h3>Colocar no Framer</h3>' +
+      '<p><b>Jeito recomendado:</b> bloco <b>Embed</b> no modo <b>URL</b>, com o endereço abaixo. Largura <b>Fill</b> e altura <b>100vh</b> (a tela toda). A página rola por dentro do bloco, com o menu fixo no topo.</p>' +
+      '<div class="campo"><label>Endereço (Embed › URL)</label><div class="flex"><input type="text" readonly value="' + esc(u) + '" id="u1"><button type="button" class="mini" data-copia="u1">Copiar</button></div></div>' +
+      '<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;color:#00433f">Alternativa: altura automática (Embed › HTML)</summary>' +
+      '<p style="margin-top:8px">O bloco cresce junto com a página e quem rola é a página do Framer. Só funciona se o Framer não colocar o código dentro de uma caixa própria; se a página tremer ou o menu não rolar, use o jeito recomendado.</p>' +
+      '<pre id="s1">' + esc(snippetFramer(u)) + '</pre><button type="button" class="mini" data-copia="s1" style="margin-top:6px">Copiar</button></details>' +
+      (u.indexOf('SEU-') >= 0 ? '<div class="alerta">Configure o GitHub para o endereço sair preenchido.</div>' : '') +
       '<div class="modal-acoes"><button type="button" class="bt verde" data-fechar>Pronto</button></div>', function (m) {
       m.querySelectorAll('[data-copia]').forEach(function (b) {
         b.addEventListener('click', function () { var el = m.querySelector('#' + b.dataset.copia); navigator.clipboard.writeText(el.value || el.textContent).then(function () { b.textContent = 'Copiado ✓'; }); });
