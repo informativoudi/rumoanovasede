@@ -86,12 +86,11 @@ button{font:inherit;cursor:pointer}
 .ns-link svg{transition:transform .2s var(--ease)}
 
 /* Seções */
-.ns-sec{padding:88px 0;scroll-margin-top:72px}
+.ns-sec{padding:88px 0}
 .ns-sec-areia{background:var(--areia-bg)}
 .ns-sec-pb{padding-top:0}
 #atualizacoes{padding-top:44px}
 #atualizacoes .ns-sec-cab{margin-bottom:20px}
-#expectativas{scroll-margin-top:96px}
 .ns-sec-cab{margin-bottom:32px}
 .ns-sec-cab h2{font-family:var(--slab);font-weight:700;font-size:clamp(1.85rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.02em;color:var(--petroleo)}
 .ns-sec-cab h2:focus{box-shadow:none}
