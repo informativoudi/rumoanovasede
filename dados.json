@@ -1,6 +1,6 @@
 {
  "v": 1,
- "atualizado": "2026-12-09T17:38:06.119Z",
+ "atualizado": "2026-12-11T19:31:45.143Z",
  "abertura": {
   "selo": "Página oficial",
   "titulo": "RUMO À #NOVASEDE",
@@ -113,7 +113,7 @@
   "texto": "<p>Queremos compreender as suas expectativas, necessidades e percepções em relação à mudança para a nova sede administrativa.</p><p>As informações coletadas contribuem para apoiar o planejamento do projeto e orientar decisões relacionadas a deslocamento, infraestrutura, espaços de trabalho e comunicação sobre a mudança.</p>",
   "botao": "Responder à pesquisa",
   "link": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WNLciQZ4_EmfBkJF6Uc4hRWm-z8K1tBBmU5abV7nB2hUOUlTUUlFSlZUNDQ0WFlNOFpDVkwwM1JHSi4u",
-  "oculta": false
+  "oculta": true
  },
  "report": {
   "texto": "Fique por dentro de cada etapa da construção da nossa Nova Sede",
